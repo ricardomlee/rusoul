@@ -1,0 +1,22 @@
+[package]
+name = "rusoul"
+version = "0.1.0"
+edition = "2021"
+authors = ["Ric Li <ricardomlee@gmail.com>"]
+description = "A local-first personal AI companion built in Rust"
+license = "MIT"
+repository = "https://github.com/ricardomlee/rusoul"
+keywords = ["ai", "assistant", "voice", "local", "rust"]
+categories = ["command-line-utilities", "multimedia::audio"]
+
+[dependencies]
+anyhow = "1.0"
+candle = { package = "candle-core", version = "0.11.0" }
+candle-transformers = "0.11.0"
+clap = { version = "4.5", features = ["derive"] }
+hf-hub = { version = "0.5.0", default-features = false, features = ["ureq", "rustls-tls"] }
+tokenizers = { version = "0.22.0", default-features = false, features = ["fancy-regex"] }
+
+[features]
+default = []
+cuda = ["candle/cuda", "candle-transformers/cuda"]

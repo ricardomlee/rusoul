@@ -1,0 +1,13 @@
+/target/
+/.idea/
+/.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Local models, voices, recordings, memories, and secrets
+/models/
+/voices/
+/recordings/
+/data/
+/.env
