@@ -9,11 +9,11 @@
 ## M1 — First conversation
 
 - Capture microphone audio with push-to-talk.
-- Transcribe one turn through Audire.
+- [x] Transcribe one WAV turn through Audire.
 - [x] Define a model-independent dialogue backend.
 - [x] Generate streamed text through quantized Qwen3 in Candle.
-- Speak the response through gpt-sovits-rs.
-- Provide a text transcript and clear error states.
+- [x] Speak one generated response through gpt-sovits-rs.
+- [x] Provide a text transcript and clear process errors.
 
 ## M2 — Natural voice loop
 

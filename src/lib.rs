@@ -1,7 +1,9 @@
 //! Core types for RuSoul, a local-first personal AI companion.
 
 pub mod dialogue;
+pub mod hearing;
 pub mod qwen3;
+pub mod voice;
 
 mod token_output_stream;
 

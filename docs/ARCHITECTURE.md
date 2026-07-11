@@ -34,10 +34,17 @@ sharing model-specific state.
 
 ## Integration strategy
 
-Initial development may connect to Audire and gpt-sovits-rs through their local
-HTTP APIs to keep repositories independently deployable. Native Rust adapters
-can later remove serialization and process boundaries when latency measurements
-justify tighter coupling. Both paths must implement the same RuSoul contracts.
+The first end-to-end adapter connects to the Audire and gpt-sovits-rs Rust CLIs.
+Audire returns its typed transcript as JSON; gpt-sovits-rs receives text and a
+voice profile through explicit process arguments. This keeps repositories
+independently deployable and avoids linking Candle 0.10 and 0.11 CUDA runtimes
+into one binary. Both sides implement stable RuSoul `Hearing` and `Voice`
+contracts.
+
+Native Rust adapters can remove serialization and process boundaries after the
+three repositories share one Candle version. Local HTTP remains an optional
+long-running-service deployment, not a requirement for the personal desktop
+runtime.
 
 Language-model access follows the same rule. `DialogueModel` is the stable
 RuSoul contract; `CandleQwen3` is its first implementation. It uses

@@ -86,7 +86,8 @@ conversation loop joining Audire, the local brain, and gpt-sovits-rs.
 
 See [Vision](docs/VISION.md), [Architecture](docs/ARCHITECTURE.md), and
 [Roadmap](docs/ROADMAP.md). Local model choices are documented in
-[Models](docs/MODELS.md).
+[Models](docs/MODELS.md), and the current end-to-end integration is described
+in [Voice pipeline](docs/VOICE_PIPELINE.md).
 
 ## Local brain
 
@@ -112,6 +113,29 @@ cargo run --release --features cuda -- chat --model 4b
 Use `/clear` to remove the current in-memory conversation history and `/quit`
 to exit. Thinking mode is disabled by default to reduce voice-response latency;
 enable it explicitly with `--thinking`.
+
+## First voice loop
+
+`voice-turn` connects one WAV utterance to Audire, the local Candle brain, and
+gpt-sovits-rs. All three executables are Rust programs. Until their Candle
+versions are aligned, RuSoul uses explicit process arguments and Audire JSON as
+the stable boundary rather than linking two Candle/CUDA versions into one
+binary.
+
+```bash
+cargo run --release --features cuda -- voice-turn speech.wav \
+  --audire-bin ../audire/target/release/audire \
+  --tts-bin ../gpt-sovits-rs/target/release/gpt-sovits \
+  --voices-dir ../gpt-sovits-rs/voices \
+  --models-dir ../gpt-sovits-rs/models \
+  --voice diana \
+  --device cuda \
+  --tts-device cuda
+```
+
+The recognized text and generated response are printed to the terminal. The
+spoken response is written to `outputs/rusoul-response.wav` by default. This is
+currently a file-turn integration test, not yet live microphone streaming.
 
 ## Development
 
